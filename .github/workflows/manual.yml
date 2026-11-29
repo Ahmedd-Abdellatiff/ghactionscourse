@@ -1,19 +1,9 @@
 on:
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: "Choose environment"
-        required: true
-        default: "staging"
-        type: choice
-        options: 
-          - production
-          - staging
-      
+  repository_dispatch: 
+    types: [incident_report]
 jobs:
-  deploy:
+  handel_incident:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy applaction
-        run: echo "Deploying the applaction to ${{ inputs.environment }}"
-  
+      - name: Print incidents detailas
+        run: echo "incident reported"
