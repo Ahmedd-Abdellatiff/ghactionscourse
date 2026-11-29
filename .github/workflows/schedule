@@ -1,0 +1,9 @@
+on:
+  schedule:
+    - corn: "0 0 * * *"
+jobs:
+  daily_task:
+    runs_on: ubunto-latest
+  steps:
+    - name: Print message
+      run: echo "Running the schedule task"
