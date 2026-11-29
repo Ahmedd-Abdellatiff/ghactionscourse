@@ -1,5 +1,14 @@
 on:
   workflow_dispatch:
+    inputs:
+      description: "Choose environment"
+      required: true
+      default: staging
+      type: choice
+      options: 
+        - production
+        - staging
+      
 jobs:
   deploy:
     runs-on: ubuntu-latest
